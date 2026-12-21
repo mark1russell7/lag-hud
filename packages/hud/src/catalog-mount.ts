@@ -1,4 +1,5 @@
 import { createBrowserDeps, EVENTS, setupAllMonitors, type BrowserGlobals, type EventSink } from "@mark1russell7/lag";
+import { isRecord, readNumber } from "@mark1russell7/optional/read";
 import { isSpanContextValid, metrics, SpanStatusCode, trace, type Meter as OtelMeter, type Tracer } from "@opentelemetry/api";
 import { createHudMeter, formatLagValue, type HudMeter, type LagStat } from "./meter.ts";
 
@@ -114,8 +115,6 @@ const NOTHING: LagHudLogger = { log() {} };
 
 const errorText = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-const numberOf = (value: unknown): number | undefined => (typeof value === "number" && Number.isFinite(value) ? value : undefined);
-
 /**
  * This function makes a source that reads the page itself. It starts the monitors of `@mark1russell7/lag` on the
  * browser globals, and it keeps their numbers in a meter. A long animation frame that blocks the thread for 150 ms or
@@ -128,10 +127,10 @@ export function pageLagSource(options: PageLagSourceOptions = {}): LagSource {
   const events: EventSink = {
     emit(name, attributes, eventOptions) {
       if (name !== EVENTS.longAnimationFrame.name) return;
-      const durationMs = numberOf(attributes["duration_ms"]);
-      const time = numberOf(eventOptions?.time) ?? Date.now();
+      const durationMs = readNumber(attributes["duration_ms"]);
+      const time = readNumber(eventOptions?.time) ?? Date.now();
       if (durationMs === undefined) return;
-      const blockingMs = numberOf(attributes["blocking_duration_ms"]);
+      const blockingMs = readNumber(attributes["blocking_duration_ms"]);
       const task: LongTask = blockingMs === undefined ? { time, durationMs } : { time, durationMs, blockingMs };
       for (const listener of [...slowListeners]) listener(task);
     },
@@ -204,7 +203,7 @@ function lookOf(props: unknown, logger: LagHudLogger): Look {
   const fault = (field: string, expected: string): void => {
     logger.log("warn", `The lag display ignores the prop ${field}: expected ${expected}`, { field });
   };
-  const raw: Record<string, unknown> = typeof props === "object" && props !== null && !Array.isArray(props) ? (props as Record<string, unknown>) : {};
+  const raw: Readonly<Record<string, unknown>> = isRecord(props) ? props : {};
   if (props !== undefined && props !== null && raw !== props) fault("props", "an object");
   for (const key of Object.keys(raw)) {
     if (!["parts", "form", "corner", "title"].includes(key)) fault(key, "no such prop");
