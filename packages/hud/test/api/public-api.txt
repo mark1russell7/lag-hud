@@ -14,20 +14,329 @@ type DisplayDocument: build/index.d.ts#DisplayDocument
 type DisplayElement: build/index.d.ts#DisplayElement
 type DisplayParent: build/index.d.ts#DisplayParent
 type Histogram: @mark1russell7/lag/meters#Histogram (external)
-type HudMeter: build/index.d.ts#HudMeter
-type HudMeterOptions: build/index.d.ts#HudMeterOptions
+type HudMeter: build/meter.chunk.d.ts#HudMeter
+type HudMeterOptions: build/meter.chunk.d.ts#HudMeterOptions
 type InstrumentOptions: @mark1russell7/lag/meters#InstrumentOptions (external)
 type LagHudDisplay: build/index.d.ts#LagHudDisplay
 type LagHudDisplayOptions: build/index.d.ts#LagHudDisplayOptions
-type LagStat: build/index.d.ts#LagStat
+type LagStat: build/meter.chunk.d.ts#LagStat
 type Meter: @mark1russell7/lag/meters#Meter (external)
-createHudMeter: build/index.d.ts#createHudMeter
+createHudMeter: build/meter.chunk.d.ts#createHudMeter
 fanOutMeter: @mark1russell7/lag/meters#fanOutMeter (external)
-formatLagStat: build/index.d.ts#formatLagStat
+formatLagStat: build/meter.chunk.d.ts#formatLagStat
 lagHudText: build/index.d.ts#lagHudText
 mountLagHud: build/index.d.ts#mountLagHud
 
+## ./catalog (build/catalog.d.ts): names
+
+LAG_HUD_CATALOG: build/catalog.d.ts#LAG_HUD_CATALOG
+LAG_HUD_PARTS: build/catalog.d.ts#LAG_HUD_PARTS
+LAG_HUD_PART_IDS: build/catalog.d.ts#LAG_HUD_PART_IDS
+LAG_HUD_RECORD: build/catalog.d.ts#LAG_HUD_RECORD
+type LagHudLogger: build/catalog.d.ts#LagHudLogger
+type LagHudPart: build/catalog.d.ts#LagHudPart
+type LagHudRow: build/catalog.d.ts#LagHudRow
+type LagHudSlowPayload: build/catalog.d.ts#LagHudSlowPayload
+type LagHudTelemetry: build/catalog.d.ts#LagHudTelemetry
+type LagHudView: build/catalog.d.ts#LagHudView
+type LagHudViewInput: build/catalog.d.ts#LagHudViewInput
+type LagHudViewProps: build/catalog.d.ts#LagHudViewProps
+type LagSource: build/catalog.d.ts#LagSource
+type LongTask: build/catalog.d.ts#LongTask
+type PageLagSourceOptions: build/catalog.d.ts#PageLagSourceOptions
+type ViewChild: build/catalog.d.ts#ViewChild
+type ViewDocument: build/catalog.d.ts#ViewDocument
+type ViewElement: build/catalog.d.ts#ViewElement
+type ViewEvent: build/catalog.d.ts#ViewEvent
+lagHudRows: build/catalog.d.ts#lagHudRows
+mountLagHudView: build/catalog.d.ts#mountLagHudView
+pageLagSource: build/catalog.d.ts#pageLagSource
+
 ## Declarations
+
+### build/catalog.d.ts#LAG_HUD_CATALOG
+export declare const LAG_HUD_CATALOG: readonly [typeof LAG_HUD_RECORD];
+
+### build/catalog.d.ts#LAG_HUD_PARTS
+export declare const LAG_HUD_PARTS: {
+  readonly mountLagHud: "lag.hud";
+  readonly mountLagHudView: "lag.hud";
+};
+
+### build/catalog.d.ts#LAG_HUD_PART_IDS
+export declare const LAG_HUD_PART_IDS: readonly LagHudPart[];
+
+### build/catalog.d.ts#LAG_HUD_RECORD
+export declare const LAG_HUD_RECORD: {
+  readonly id: "lag.hud";
+  readonly version: "1.0.0";
+  readonly kind: "figures";
+  readonly places: readonly ["page"];
+  readonly title: "Lag display";
+  readonly hint: "The lag of the main thread, the long tasks and the Web Vitals of this page, as a small table in a corner or in the page.";
+  readonly icon: readonly ["M3 12h4l3-8 4 16 3-8h4"];
+  readonly layer: "monitor";
+  readonly order: 10;
+  readonly accepts: readonly [];
+  readonly props: {
+    readonly $schema: "https://json-schema.org/draft/2020-12/schema";
+    readonly type: "object";
+    readonly additionalProperties: false;
+    readonly properties: {
+      readonly parts: {
+        readonly type: "array";
+        readonly items: {
+          readonly enum: readonly ["lag", "long-tasks", "web-vitals"];
+        };
+        readonly minItems: 1;
+        readonly uniqueItems: true;
+        readonly description: "The parts to show. The default is all three parts: the lag, the long tasks and the Web Vitals.";
+      };
+      readonly form: {
+        readonly enum: readonly ["corner", "inline"];
+        readonly description: "The form: a fixed panel in a corner of the screen, or a block in the page. The default is the corner.";
+      };
+      readonly corner: {
+        readonly enum: readonly ["top-left", "top-right", "bottom-left", "bottom-right"];
+        readonly description: "The corner of a panel in the form corner. The default is bottom-right.";
+      };
+      readonly title: {
+        readonly type: "string";
+        readonly minLength: 1;
+        readonly description: "The name of the display, for a person who does not see it. The default is lag.";
+      };
+    };
+  };
+  readonly actions: readonly [{
+    readonly event: "slow";
+    readonly payload: {
+      readonly type: "object";
+      readonly additionalProperties: false;
+      readonly required: readonly ["time", "durationMs"];
+      readonly properties: {
+        readonly time: {
+          readonly type: "number";
+          readonly description: "The start of the long task, in Unix milliseconds.";
+        };
+        readonly durationMs: {
+          readonly type: "number";
+          readonly minimum: 0;
+          readonly description: "The duration of the long task, in milliseconds.";
+        };
+        readonly blockingMs: {
+          readonly type: "number";
+          readonly minimum: 0;
+          readonly description: "The time that the long task blocked the main thread, in milliseconds.";
+        };
+        readonly traceId: {
+          readonly type: "string";
+          readonly description: "The trace of the long task, when the page has a tracer.";
+        };
+        readonly spanId: {
+          readonly type: "string";
+          readonly description: "The span of the long task, when the page has a tracer.";
+        };
+      };
+    };
+    readonly says: "The page had a long task, with its start, its duration and its trace.";
+  }];
+  readonly module: {
+    readonly href: "/shared/lag-hud/catalog.js";
+    readonly export: "mountLagHudView";
+  };
+  readonly fits: readonly [{
+    readonly words: readonly ["lag", "latency", "slow", "jank", "freeze", "hang"];
+    readonly weight: 3;
+  }, {
+    readonly words: readonly ["performance", "vitals", "inp", "lcp", "cls", "fcp", "ttfb", "frame", "task", "thread"];
+    readonly weight: 2;
+  }];
+  readonly preview: {
+    readonly props: {
+      readonly parts: readonly ["lag", "long-tasks", "web-vitals"];
+      readonly form: "inline";
+      readonly title: "Page lag";
+    };
+  };
+  readonly tests: {
+    readonly fit: readonly [{
+      readonly props: {};
+    }, {
+      readonly props: {
+        readonly parts: readonly ["web-vitals"];
+        readonly form: "inline";
+      };
+    }, {
+      readonly props: {
+        readonly parts: readonly ["lag", "long-tasks"];
+        readonly form: "corner";
+        readonly corner: "top-left";
+        readonly title: "Lag of this page";
+      };
+    }];
+    readonly misfit: readonly [{
+      readonly props: {
+        readonly parts: readonly [];
+      };
+      readonly field: "/props/parts";
+    }, {
+      readonly props: {
+        readonly parts: readonly ["lag", "lag"];
+      };
+      readonly field: "/props/parts";
+    }, {
+      readonly props: {
+        readonly parts: readonly ["memory"];
+      };
+      readonly field: "/props/parts/0";
+    }, {
+      readonly props: {
+        readonly form: "floating";
+      };
+      readonly field: "/props/form";
+    }, {
+      readonly props: {
+        readonly corner: "middle";
+      };
+      readonly field: "/props/corner";
+    }, {
+      readonly props: {
+        readonly title: "";
+      };
+      readonly field: "/props/title";
+    }, {
+      readonly props: {
+        readonly colour: "red";
+      };
+      readonly field: "/props/colour";
+    }, {
+      readonly props: {};
+      readonly rows: {
+        readonly points: readonly [];
+      };
+      readonly field: "/rows";
+    }];
+  };
+};
+
+### build/catalog.d.ts#LagHudLogger
+interface LagHudLogger {
+  log(level: string, message: string, args: unknown): void;
+}
+
+### build/catalog.d.ts#LagHudPart
+type LagHudPart = "lag" | "long-tasks" | "web-vitals";
+
+### build/catalog.d.ts#LagHudRow
+interface LagHudRow {
+  readonly part: LagHudPart;
+  readonly label: string;
+  readonly stat: LagStat | undefined;
+}
+
+### build/catalog.d.ts#LagHudSlowPayload
+interface LagHudSlowPayload {
+  readonly time: number;
+  readonly durationMs: number;
+  readonly blockingMs?: number;
+  readonly traceId?: string;
+  readonly spanId?: string;
+}
+
+### build/catalog.d.ts#LagHudTelemetry
+interface LagHudTelemetry {
+  readonly tracer?: Pick<Tracer, "startSpan">;
+  readonly meter?: Pick<Meter, "createCounter" | "createHistogram">;
+}
+
+### build/catalog.d.ts#LagHudView
+interface LagHudView {
+  update(rows: unknown, props?: LagHudViewProps | null): void;
+  destroy(): void;
+}
+
+### build/catalog.d.ts#LagHudViewInput
+interface LagHudViewInput {
+  readonly props?: LagHudViewProps | null | undefined;
+  readonly rows?: unknown;
+  readonly emit?: ((event: "slow", payload: LagHudSlowPayload) => void) | undefined;
+  readonly theme?: "light" | "dark" | undefined;
+  readonly telemetry?: LagHudTelemetry | undefined;
+  readonly logger?: LagHudLogger | undefined;
+  readonly source?: LagSource | undefined;
+}
+
+### build/catalog.d.ts#LagHudViewProps
+interface LagHudViewProps {
+  readonly parts?: readonly LagHudPart[] | undefined;
+  readonly form?: "corner" | "inline" | undefined;
+  readonly corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right" | undefined;
+  readonly title?: string | undefined;
+}
+
+### build/catalog.d.ts#LagSource
+interface LagSource {
+  snapshot(): LagStat[];
+  onChange(listener: () => void): () => void;
+  onSlow(listener: (task: LongTask) => void): () => void;
+  stop(): void;
+}
+
+### build/catalog.d.ts#LongTask
+interface LongTask {
+  readonly time: number;
+  readonly durationMs: number;
+  readonly blockingMs?: number;
+}
+
+### build/catalog.d.ts#PageLagSourceOptions
+interface PageLagSourceOptions {
+  readonly hud?: HudMeter;
+  readonly logger?: LagHudLogger;
+  readonly start?: (input: {
+    readonly meter: HudMeter["meter"];
+    readonly events: EventSink;
+    readonly logger: LagHudLogger;
+  }) => {
+    stop(): void;
+  };
+}
+
+### build/catalog.d.ts#ViewChild
+type ViewChild = unknown;
+
+### build/catalog.d.ts#ViewDocument
+interface ViewDocument {
+  createElement(tag: string): ViewElement;
+}
+
+### build/catalog.d.ts#ViewElement
+interface ViewElement {
+  textContent: string | null;
+  readonly ownerDocument: ViewDocument | null;
+  setAttribute(name: string, value: string): void;
+  removeAttribute(name: string): void;
+  append(...children: ViewChild[]): void;
+  replaceChildren(...children: ViewChild[]): void;
+  remove(): void;
+  addEventListener(type: string, listener: (event: ViewEvent) => void): void;
+  removeEventListener(type: string, listener: (event: ViewEvent) => void): void;
+}
+
+### build/catalog.d.ts#ViewEvent
+interface ViewEvent {
+  readonly type: string;
+  readonly key?: string;
+}
+
+### build/catalog.d.ts#lagHudRows
+export declare function lagHudRows(stats: readonly LagStat[], parts: readonly LagHudPart[]): LagHudRow[];
+
+### build/catalog.d.ts#mountLagHudView
+export declare function mountLagHudView(element: ViewElement, input?: LagHudViewInput): LagHudView;
+
+### build/catalog.d.ts#pageLagSource
+export declare function pageLagSource(options?: PageLagSourceOptions): LagSource;
 
 ### build/index.d.ts#DefaultDisplayElement
 type DefaultDisplayElement = typeof globalThis extends {
@@ -56,21 +365,6 @@ interface DisplayParent<E extends DisplayElement = DisplayElement> {
   append(element: E): void;
 }
 
-### build/index.d.ts#HudMeter
-interface HudMeter {
-  meter: Meter$1;
-  snapshot(): LagStat[];
-  version(): number;
-  onChange(listener: () => void): () => void;
-}
-
-### build/index.d.ts#HudMeterOptions
-interface HudMeterOptions {
-  windowSize?: number;
-  tickMs?: number;
-  setTimer?: (fn: () => void, ms: number) => unknown;
-}
-
 ### build/index.d.ts#LagHudDisplay
 interface LagHudDisplay<E extends DisplayElement = DisplayElement> {
   readonly element: E;
@@ -85,7 +379,28 @@ interface LagHudDisplayOptions<E extends DisplayElement = DefaultDisplayElement>
   corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
 }
 
-### build/index.d.ts#LagStat
+### build/index.d.ts#lagHudText
+export declare function lagHudText(hud: Pick<HudMeter, "snapshot">, title?: string): string;
+
+### build/index.d.ts#mountLagHud
+export declare function mountLagHud<E extends DisplayElement = DefaultDisplayElement>(hud: HudMeter, options?: LagHudDisplayOptions<E>): LagHudDisplay<E>;
+
+### build/meter.chunk.d.ts#HudMeter
+interface HudMeter {
+  meter: Meter$1;
+  snapshot(): LagStat[];
+  version(): number;
+  onChange(listener: () => void): () => void;
+}
+
+### build/meter.chunk.d.ts#HudMeterOptions
+interface HudMeterOptions {
+  windowSize?: number;
+  tickMs?: number;
+  setTimer?: (fn: () => void, ms: number) => unknown;
+}
+
+### build/meter.chunk.d.ts#LagStat
 interface LagStat {
   name: string;
   unit: string;
@@ -98,14 +413,8 @@ interface LagStat {
   sum: number;
 }
 
-### build/index.d.ts#createHudMeter
-export declare function createHudMeter(options?: HudMeterOptions): HudMeter;
+### build/meter.chunk.d.ts#createHudMeter
+declare function createHudMeter(options?: HudMeterOptions): HudMeter;
 
-### build/index.d.ts#formatLagStat
-export declare function formatLagStat(s: LagStat): string;
-
-### build/index.d.ts#lagHudText
-export declare function lagHudText(hud: Pick<HudMeter, "snapshot">, title?: string): string;
-
-### build/index.d.ts#mountLagHud
-export declare function mountLagHud<E extends DisplayElement = DefaultDisplayElement>(hud: HudMeter, options?: LagHudDisplayOptions<E>): LagHudDisplay<E>;
+### build/meter.chunk.d.ts#formatLagStat
+declare function formatLagStat(s: LagStat): string;

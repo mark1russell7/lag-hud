@@ -152,9 +152,14 @@ export function createHudMeter(options: HudMeterOptions = {}): HudMeter {
   };
 }
 
+/** This function gives the text of one value. A value in milliseconds has one decimal and the unit `ms`. */
+export function formatLagValue(unit: string, value: number): string {
+  return unit === "ms" ? `${value.toFixed(1)}ms` : String(Math.round(value * 100) / 100);
+}
+
 /** This function gives one line for a metric: `name  p50 · p95 · max (n)` for a histogram, `name  total (n)` for a counter. */
 export function formatLagStat(s: LagStat): string {
-  const v = (x: number): string => (s.unit === "ms" ? `${x.toFixed(1)}ms` : String(Math.round(x * 100) / 100));
+  const v = (x: number): string => formatLagValue(s.unit, x);
   return s.kind === "counter"
     ? `${s.name}  total ${v(s.sum)}  (n=${s.count})`
     : `${s.name}  p50 ${v(s.p50)} · p95 ${v(s.p95)} · max ${v(s.max)}  (n=${s.count})`;
