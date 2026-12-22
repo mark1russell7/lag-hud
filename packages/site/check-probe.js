@@ -30,6 +30,18 @@ const style = () => $("#hud")?.getAttribute("style") ?? "";
 click('#corner button[data-value="top-left"]');
 check("the corner control moves the HUD to the top left", await until(() => /top:\s*8px/.test(style()) && /left:\s*8px/.test(style()), 2000), style());
 
+// The arrow keys move the choice, the focus and the HUD. The choice goes around at each end.
+const press = (target, key) => $(target)?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+const corner = () => $('#corner [aria-checked="true"]')?.dataset.value;
+press("#corner", "ArrowLeft");
+check(
+  "the left arrow goes from the first corner to the last",
+  await until(() => corner() === "bottom-right" && document.activeElement?.dataset.value === "bottom-right" && /bottom:\s*8px/.test(style()), 2000),
+  `${corner()} ${style()}`,
+);
+press("#corner", "ArrowRight");
+check("the right arrow goes back to the first corner", await until(() => corner() === "top-left" && /top:\s*8px/.test(style()), 2000), `${corner()} ${style()}`);
+
 // The position control moves the HUD to a corner of the page, and back into the window
 click('#place button[data-value="page"]');
 check("the HUD goes to a corner of the page", await until(() => $("#hud")?.parentElement === document.body, 2000), $("#hud")?.parentElement?.tagName);
