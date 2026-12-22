@@ -199,10 +199,10 @@ importers:
         version: 0.70.1
       '@mark1russell7/cue':
         specifier: ^2.1.5
-        version: 2.1.5
+        version: 2.1.6
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
-        version: 0.12.0
+        version: 0.12.1
       '@mark1russell7/template-cli':
         specifier: ^0.1.2
         version: 0.1.18
@@ -226,17 +226,17 @@ importers:
         version: 0.5.4(@opentelemetry/api@1.10.0)
       '@mark1russell7/optional':
         specifier: ^1.8.0
-        version: 1.8.0
+        version: 1.9.0
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.1
         version: 0.2.42
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.1.5
-        version: 2.1.5
+        version: 2.1.6
       '@mark1russell7/splay':
         specifier: ^0.2.9
-        version: 0.2.12
+        version: 0.2.14
       '@opentelemetry/api':
         specifier: ^1.10.0
         version: 1.10.0
@@ -264,7 +264,7 @@ importers:
     devDependencies:
       '@mark1russell7/cue':
         specifier: ^2.1.5
-        version: 2.1.5
+        version: 2.1.6
       '@mark1russell7/site-pages':
         specifier: ^0.9.2
         version: 0.9.9
@@ -587,8 +587,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@mark1russell7/cue@2.1.5':
-    resolution: {integrity: sha512-mmlHp9mw0YL7NCwF0bZclVclRkycDL7+hPTPyOqvKDjLz5U1ebSKlxb5VMKm5RMZyjGxwzEQdyJ+I15XaP63kQ==}
+  '@mark1russell7/cue@2.1.6':
+    resolution: {integrity: sha512-msYQ8yMDaI0Q0sRPPpy+uzvZvXNaBbddbvkKtfTCFcklVdfgDFzjuIynbI0OQpJwZrmrnNT/vm20mYnf0bOCPg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -607,8 +607,8 @@ packages:
       async-browser-context:
         optional: true
 
-  '@mark1russell7/optional@1.8.0':
-    resolution: {integrity: sha512-0Da4pHtDY0l48eC9C8vUMd4ZSEqL7bCmpsIhu1SDLDInuKulgKor8AvsoJUwsF/zd7ccXZeIBHtB8lLNBp82IQ==}
+  '@mark1russell7/optional@1.9.0':
+    resolution: {integrity: sha512-TdL32y996/LVHhfW0tYeKSnxlIde/441yUrAZrILlhtcr3TkZLWbjaKjaQexgqbw2PRofz56lTcinG/SlWWKNg==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/rigor-generators@0.2.9':
@@ -632,12 +632,12 @@ packages:
       react:
         optional: true
 
-  '@mark1russell7/splay@0.2.12':
-    resolution: {integrity: sha512-ZdFMkeZqzSHHn9+IqIcNMsIn/KxPxgSlkewlOVsKzO2Iasmqgb/B/rn1dYDhp/0ZlAUIVbWl3X1RcapgpUD1dg==}
+  '@mark1russell7/splay@0.2.14':
+    resolution: {integrity: sha512-6Svdqs4uLCX+fMSjkGXnt4AZezcPJCQAaS8bsxQ+CTonyaanNFHJKcCQVJgzNBQUqHfu/pt0AeiI1pA4C4+waw==}
     engines: {node: '>=22'}
 
-  '@mark1russell7/ste-lint@0.12.0':
-    resolution: {integrity: sha512-zeD3SmwOtjOyM3BEfL2h1ltyU4BkYcZ4YoFgciHf/CgChaoCO74uUIjho3YKBC4agWrqiuQwrv91AvL3LeKu3g==}
+  '@mark1russell7/ste-lint@0.12.1':
+    resolution: {integrity: sha512-wu4/cj7h8QAHn7LjdPxe5LbYubAfjlundRz5YCkqFmrMNWS8nShjaK0gPuqnlZoRUF9TRBXCduDUzljLfrPYrw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1577,11 +1577,6 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
-
   typescript@7.0.2:
     resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
     engines: {node: '>=16.20.0'}
@@ -2006,7 +2001,7 @@ snapshots:
       acorn: 8.19.2
       yaml: 2.9.1
 
-  '@mark1russell7/cue@2.1.5': {}
+  '@mark1russell7/cue@2.1.6': {}
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -2016,7 +2011,7 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@mark1russell7/optional@1.8.0': {}
+  '@mark1russell7/optional@1.9.0': {}
 
   '@mark1russell7/rigor-generators@0.2.9': {}
 
@@ -2027,18 +2022,19 @@ snapshots:
   '@mark1russell7/site-pages@0.9.9':
     dependencies:
       '@mark1russell7/files': 0.0.13
-      '@mark1russell7/optional': 1.8.0
+      '@mark1russell7/optional': 1.9.0
       '@mark1russell7/rigor-statistics': 0.2.42
       '@mark1russell7/text': 0.0.40
 
-  '@mark1russell7/splay@0.2.12':
+  '@mark1russell7/splay@0.2.14':
     dependencies:
-      '@mark1russell7/optional': 1.8.0
+      '@mark1russell7/optional': 1.9.0
 
-  '@mark1russell7/ste-lint@0.12.0':
+  '@mark1russell7/ste-lint@0.12.1':
     dependencies:
+      '@babel/parser': 7.29.15
       '@mark1russell7/files': 0.0.13
-      typescript: 6.0.3
+      js-tokens: 10.0.2
 
   '@mark1russell7/template-cli@0.1.18':
     dependencies:
@@ -2738,8 +2734,6 @@ snapshots:
       fsevents: 2.3.3
 
   typescript@5.6.1-rc: {}
-
-  typescript@6.0.3: {}
 
   typescript@7.0.2:
     optionalDependencies:
