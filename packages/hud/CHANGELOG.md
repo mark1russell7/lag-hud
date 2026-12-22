@@ -1,5 +1,11 @@
 # @mark1russell7/lag-hud
 
+## 0.4.3
+
+### Patch Changes
+
+- 2be9f40: The declarations of the build mark each exported name with `export`, because the new version of the build tool prints them so. The API is the same.
+
 ## 0.4.2
 
 ### Patch Changes
