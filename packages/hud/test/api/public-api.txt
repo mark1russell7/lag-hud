@@ -386,7 +386,7 @@ export declare function lagHudText(hud: Pick<HudMeter, "snapshot">, title?: stri
 export declare function mountLagHud<E extends DisplayElement = DefaultDisplayElement>(hud: HudMeter, options?: LagHudDisplayOptions<E>): LagHudDisplay<E>;
 
 ### build/meter.chunk.d.ts#HudMeter
-interface HudMeter {
+export interface HudMeter {
   meter: Meter$1;
   snapshot(): LagStat[];
   version(): number;
@@ -394,14 +394,14 @@ interface HudMeter {
 }
 
 ### build/meter.chunk.d.ts#HudMeterOptions
-interface HudMeterOptions {
+export interface HudMeterOptions {
   windowSize?: number;
   tickMs?: number;
   setTimer?: (fn: () => void, ms: number) => unknown;
 }
 
 ### build/meter.chunk.d.ts#LagStat
-interface LagStat {
+export interface LagStat {
   name: string;
   unit: string;
   kind: "histogram" | "counter";
@@ -414,7 +414,7 @@ interface LagStat {
 }
 
 ### build/meter.chunk.d.ts#createHudMeter
-declare function createHudMeter(options?: HudMeterOptions): HudMeter;
+export declare function createHudMeter(options?: HudMeterOptions): HudMeter;
 
 ### build/meter.chunk.d.ts#formatLagStat
-declare function formatLagStat(s: LagStat): string;
+export declare function formatLagStat(s: LagStat): string;
