@@ -1,7 +1,7 @@
 // The page: it starts the monitors, mounts the real HUD in the model window, and connects the buttons and the views.
 import { lagHudText, mountLagHud, type LagHudDisplay, type LagHudDisplayOptions } from "@mark1russell7/lag-hud";
+import { byId, h, Segmented, setupTheme } from "@mark1russell7/site-pages/chrome";
 import { chartRows, formatMs, LONG_TASK_MS, scalePosition } from "./chart.ts";
-import { byId, h, Segmented, setupTheme } from "./chrome.ts";
 import { FOCUS_METRICS } from "./focus.ts";
 import { LOADS, runLoad, type LoadId } from "./loads.ts";
 import { pushNotice, type Notice } from "./notices.ts";
@@ -240,6 +240,6 @@ const frame = (t: number): void => {
 };
 requestAnimationFrame(frame);
 
-setupTheme(byId<HTMLButtonElement>("theme"));
+setupTheme(byId<HTMLButtonElement>("theme"), "lag-hud-theme");
 byId("build").textContent = __BUILD__.sha;
 start();
