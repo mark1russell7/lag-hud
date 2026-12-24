@@ -226,7 +226,7 @@ importers:
         version: 0.5.4(@opentelemetry/api@1.10.0)
       '@mark1russell7/optional':
         specifier: ^1.8.0
-        version: 1.9.0
+        version: 1.10.1
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.1
         version: 0.2.45
@@ -604,8 +604,8 @@ packages:
       async-browser-context:
         optional: true
 
-  '@mark1russell7/optional@1.9.0':
-    resolution: {integrity: sha512-TdL32y996/LVHhfW0tYeKSnxlIde/441yUrAZrILlhtcr3TkZLWbjaKjaQexgqbw2PRofz56lTcinG/SlWWKNg==}
+  '@mark1russell7/optional@1.10.1':
+    resolution: {integrity: sha512-APKLnMtuxmr/7anhUdYN/U0PPQWR7HvLkwQJwg+aZllNJzRKe7O+QMOFKv0jxOx39SPJQtPnf9N3X0nhX2qrGw==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/rigor-generators@0.2.10':
@@ -1897,7 +1897,7 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@mark1russell7/optional@1.9.0': {}
+  '@mark1russell7/optional@1.10.1': {}
 
   '@mark1russell7/rigor-generators@0.2.10': {}
 
@@ -1908,13 +1908,13 @@ snapshots:
   '@mark1russell7/site-pages@0.9.9':
     dependencies:
       '@mark1russell7/files': 0.0.13
-      '@mark1russell7/optional': 1.9.0
+      '@mark1russell7/optional': 1.10.1
       '@mark1russell7/rigor-statistics': 0.2.45
       '@mark1russell7/text': 0.0.40
 
   '@mark1russell7/splay@0.2.14':
     dependencies:
-      '@mark1russell7/optional': 1.9.0
+      '@mark1russell7/optional': 1.10.1
 
   '@mark1russell7/ste-lint@0.12.1':
     dependencies:
