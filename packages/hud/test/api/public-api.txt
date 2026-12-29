@@ -9,64 +9,145 @@
 type AttributeValue: @mark1russell7/lag/meters#AttributeValue (external)
 type Attributes: @mark1russell7/lag/meters#Attributes (external)
 type Counter: @mark1russell7/lag/meters#Counter (external)
-type DefaultDisplayElement: build/index.d.ts#DefaultDisplayElement
-type DisplayDocument: build/index.d.ts#DisplayDocument
-type DisplayElement: build/index.d.ts#DisplayElement
-type DisplayParent: build/index.d.ts#DisplayParent
+type DefaultDisplayElement: .#DefaultDisplayElement
+type DisplayDocument: .#DisplayDocument
+type DisplayElement: .#DisplayElement
+type DisplayParent: .#DisplayParent
 type Histogram: @mark1russell7/lag/meters#Histogram (external)
-type HudMeter: build/meter.chunk.d.ts#HudMeter
-type HudMeterOptions: build/meter.chunk.d.ts#HudMeterOptions
+type HudMeter: .#HudMeter
+type HudMeterOptions: .#HudMeterOptions
 type InstrumentOptions: @mark1russell7/lag/meters#InstrumentOptions (external)
-type LagHudDisplay: build/index.d.ts#LagHudDisplay
-type LagHudDisplayOptions: build/index.d.ts#LagHudDisplayOptions
-type LagStat: build/meter.chunk.d.ts#LagStat
+type LagHudDisplay: .#LagHudDisplay
+type LagHudDisplayOptions: .#LagHudDisplayOptions
+type LagStat: .#LagStat
 type Meter: @mark1russell7/lag/meters#Meter (external)
-createHudMeter: build/meter.chunk.d.ts#createHudMeter
+createHudMeter: .#createHudMeter
 fanOutMeter: @mark1russell7/lag/meters#fanOutMeter (external)
-formatLagStat: build/meter.chunk.d.ts#formatLagStat
-lagHudText: build/index.d.ts#lagHudText
-mountLagHud: build/index.d.ts#mountLagHud
+formatLagStat: .#formatLagStat
+lagHudText: .#lagHudText
+mountLagHud: .#mountLagHud
 
 ## ./catalog (build/catalog.d.ts): names
 
-LAG_HUD_CATALOG: build/catalog.d.ts#LAG_HUD_CATALOG
-LAG_HUD_PARTS: build/catalog.d.ts#LAG_HUD_PARTS
-LAG_HUD_PART_IDS: build/catalog.d.ts#LAG_HUD_PART_IDS
-LAG_HUD_RECORD: build/catalog.d.ts#LAG_HUD_RECORD
-type LagHudLogger: build/catalog.d.ts#LagHudLogger
-type LagHudPart: build/catalog.d.ts#LagHudPart
-type LagHudRow: build/catalog.d.ts#LagHudRow
-type LagHudSlowPayload: build/catalog.d.ts#LagHudSlowPayload
-type LagHudTelemetry: build/catalog.d.ts#LagHudTelemetry
-type LagHudView: build/catalog.d.ts#LagHudView
-type LagHudViewInput: build/catalog.d.ts#LagHudViewInput
-type LagHudViewProps: build/catalog.d.ts#LagHudViewProps
-type LagSource: build/catalog.d.ts#LagSource
-type LongTask: build/catalog.d.ts#LongTask
-type PageLagSourceOptions: build/catalog.d.ts#PageLagSourceOptions
-type ViewChild: build/catalog.d.ts#ViewChild
-type ViewDocument: build/catalog.d.ts#ViewDocument
-type ViewElement: build/catalog.d.ts#ViewElement
-type ViewEvent: build/catalog.d.ts#ViewEvent
-lagHudRows: build/catalog.d.ts#lagHudRows
-mountLagHudView: build/catalog.d.ts#mountLagHudView
-pageLagSource: build/catalog.d.ts#pageLagSource
+LAG_HUD_CATALOG: ./catalog#LAG_HUD_CATALOG
+LAG_HUD_PARTS: ./catalog#LAG_HUD_PARTS
+LAG_HUD_PART_IDS: ./catalog#LAG_HUD_PART_IDS
+LAG_HUD_RECORD: ./catalog#LAG_HUD_RECORD
+type LagHudLogger: ./catalog#LagHudLogger
+type LagHudPart: ./catalog#LagHudPart
+type LagHudRow: ./catalog#LagHudRow
+type LagHudSlowPayload: ./catalog#LagHudSlowPayload
+type LagHudTelemetry: ./catalog#LagHudTelemetry
+type LagHudView: ./catalog#LagHudView
+type LagHudViewInput: ./catalog#LagHudViewInput
+type LagHudViewProps: ./catalog#LagHudViewProps
+type LagSource: ./catalog#LagSource
+type LongTask: ./catalog#LongTask
+type PageLagSourceOptions: ./catalog#PageLagSourceOptions
+type ViewChild: ./catalog#ViewChild
+type ViewDocument: ./catalog#ViewDocument
+type ViewElement: ./catalog#ViewElement
+type ViewEvent: ./catalog#ViewEvent
+lagHudRows: ./catalog#lagHudRows
+mountLagHudView: ./catalog#mountLagHudView
+pageLagSource: ./catalog#pageLagSource
 
 ## Declarations
 
-### build/catalog.d.ts#LAG_HUD_CATALOG
+### .#DefaultDisplayElement
+type DefaultDisplayElement = typeof globalThis extends {
+  document: {
+    createElement(tag: "pre"): infer P extends DisplayElement;
+  };
+} ? P : DisplayElement;
+
+### .#DisplayDocument
+interface DisplayDocument<E extends DisplayElement = DisplayElement> {
+  createElement(tag: "pre"): E;
+  body: DisplayParent<NoInfer<E>> | null;
+}
+
+### .#DisplayElement
+interface DisplayElement {
+  textContent: string | null;
+  style: {
+    cssText: string;
+  };
+  remove(): void;
+}
+
+### .#DisplayParent
+interface DisplayParent<E extends DisplayElement = DisplayElement> {
+  append(element: E): void;
+}
+
+### .#HudMeter
+export interface HudMeter {
+  meter: Meter$1;
+  snapshot(): LagStat[];
+  version(): number;
+  onChange(listener: () => void): () => void;
+}
+
+### .#HudMeterOptions
+export interface HudMeterOptions {
+  windowSize?: number;
+  tickMs?: number;
+  setTimer?: (fn: () => void, ms: number) => unknown;
+}
+
+### .#LagHudDisplay
+interface LagHudDisplay<E extends DisplayElement = DisplayElement> {
+  readonly element: E;
+  stop(): void;
+}
+
+### .#LagHudDisplayOptions
+interface LagHudDisplayOptions<E extends DisplayElement = DefaultDisplayElement> {
+  document?: DisplayDocument<E>;
+  parent?: DisplayParent<NoInfer<E>>;
+  title?: string;
+  corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
+}
+
+### .#LagStat
+export interface LagStat {
+  name: string;
+  unit: string;
+  kind: "histogram" | "counter";
+  count: number;
+  last: number;
+  p50: number;
+  p95: number;
+  max: number;
+  sum: number;
+}
+
+### .#createHudMeter
+export declare function createHudMeter(options?: HudMeterOptions): HudMeter;
+
+### .#formatLagStat
+export declare function formatLagStat(s: LagStat): string;
+
+### .#lagHudText
+export declare function lagHudText(hud: Pick<HudMeter, "snapshot">, title?: string): string;
+
+### .#mountLagHud
+export declare function mountLagHud<E extends DisplayElement = DefaultDisplayElement>(hud: HudMeter, options?: LagHudDisplayOptions<E>): LagHudDisplay<E>;
+
+### ./catalog#LAG_HUD_CATALOG
 export declare const LAG_HUD_CATALOG: readonly [typeof LAG_HUD_RECORD];
 
-### build/catalog.d.ts#LAG_HUD_PARTS
+### ./catalog#LAG_HUD_PARTS
 export declare const LAG_HUD_PARTS: {
   readonly mountLagHud: "lag.hud";
   readonly mountLagHudView: "lag.hud";
 };
 
-### build/catalog.d.ts#LAG_HUD_PART_IDS
+### ./catalog#LAG_HUD_PART_IDS
 export declare const LAG_HUD_PART_IDS: readonly LagHudPart[];
 
-### build/catalog.d.ts#LAG_HUD_RECORD
+### ./catalog#LAG_HUD_RECORD
 export declare const LAG_HUD_RECORD: {
   readonly id: "lag.hud";
   readonly version: "1.0.0";
@@ -219,22 +300,22 @@ export declare const LAG_HUD_RECORD: {
   };
 };
 
-### build/catalog.d.ts#LagHudLogger
+### ./catalog#LagHudLogger
 interface LagHudLogger {
   log(level: string, message: string, args: unknown): void;
 }
 
-### build/catalog.d.ts#LagHudPart
+### ./catalog#LagHudPart
 type LagHudPart = "lag" | "long-tasks" | "web-vitals";
 
-### build/catalog.d.ts#LagHudRow
+### ./catalog#LagHudRow
 interface LagHudRow {
   readonly part: LagHudPart;
   readonly label: string;
   readonly stat: LagStat | undefined;
 }
 
-### build/catalog.d.ts#LagHudSlowPayload
+### ./catalog#LagHudSlowPayload
 interface LagHudSlowPayload {
   readonly time: number;
   readonly durationMs: number;
@@ -243,19 +324,19 @@ interface LagHudSlowPayload {
   readonly spanId?: string;
 }
 
-### build/catalog.d.ts#LagHudTelemetry
+### ./catalog#LagHudTelemetry
 interface LagHudTelemetry {
   readonly tracer?: Pick<Tracer, "startSpan">;
   readonly meter?: Pick<Meter, "createCounter" | "createHistogram">;
 }
 
-### build/catalog.d.ts#LagHudView
+### ./catalog#LagHudView
 interface LagHudView {
   update(rows: unknown, props?: LagHudViewProps | null): void;
   destroy(): void;
 }
 
-### build/catalog.d.ts#LagHudViewInput
+### ./catalog#LagHudViewInput
 interface LagHudViewInput {
   readonly props?: LagHudViewProps | null | undefined;
   readonly rows?: unknown;
@@ -266,7 +347,7 @@ interface LagHudViewInput {
   readonly source?: LagSource | undefined;
 }
 
-### build/catalog.d.ts#LagHudViewProps
+### ./catalog#LagHudViewProps
 interface LagHudViewProps {
   readonly parts?: readonly LagHudPart[] | undefined;
   readonly form?: "corner" | "inline" | undefined;
@@ -274,7 +355,7 @@ interface LagHudViewProps {
   readonly title?: string | undefined;
 }
 
-### build/catalog.d.ts#LagSource
+### ./catalog#LagSource
 interface LagSource {
   snapshot(): LagStat[];
   onChange(listener: () => void): () => void;
@@ -282,14 +363,14 @@ interface LagSource {
   stop(): void;
 }
 
-### build/catalog.d.ts#LongTask
+### ./catalog#LongTask
 interface LongTask {
   readonly time: number;
   readonly durationMs: number;
   readonly blockingMs?: number;
 }
 
-### build/catalog.d.ts#PageLagSourceOptions
+### ./catalog#PageLagSourceOptions
 interface PageLagSourceOptions {
   readonly hud?: HudMeter;
   readonly logger?: LagHudLogger;
@@ -302,15 +383,15 @@ interface PageLagSourceOptions {
   };
 }
 
-### build/catalog.d.ts#ViewChild
+### ./catalog#ViewChild
 type ViewChild = unknown;
 
-### build/catalog.d.ts#ViewDocument
+### ./catalog#ViewDocument
 interface ViewDocument {
   createElement(tag: string): ViewElement;
 }
 
-### build/catalog.d.ts#ViewElement
+### ./catalog#ViewElement
 interface ViewElement {
   textContent: string | null;
   readonly ownerDocument: ViewDocument | null;
@@ -323,98 +404,17 @@ interface ViewElement {
   removeEventListener(type: string, listener: (event: ViewEvent) => void): void;
 }
 
-### build/catalog.d.ts#ViewEvent
+### ./catalog#ViewEvent
 interface ViewEvent {
   readonly type: string;
   readonly key?: string;
 }
 
-### build/catalog.d.ts#lagHudRows
+### ./catalog#lagHudRows
 export declare function lagHudRows(stats: readonly LagStat[], parts: readonly LagHudPart[]): LagHudRow[];
 
-### build/catalog.d.ts#mountLagHudView
+### ./catalog#mountLagHudView
 export declare function mountLagHudView(element: ViewElement, input?: LagHudViewInput): LagHudView;
 
-### build/catalog.d.ts#pageLagSource
+### ./catalog#pageLagSource
 export declare function pageLagSource(options?: PageLagSourceOptions): LagSource;
-
-### build/index.d.ts#DefaultDisplayElement
-type DefaultDisplayElement = typeof globalThis extends {
-  document: {
-    createElement(tag: "pre"): infer P extends DisplayElement;
-  };
-} ? P : DisplayElement;
-
-### build/index.d.ts#DisplayDocument
-interface DisplayDocument<E extends DisplayElement = DisplayElement> {
-  createElement(tag: "pre"): E;
-  body: DisplayParent<NoInfer<E>> | null;
-}
-
-### build/index.d.ts#DisplayElement
-interface DisplayElement {
-  textContent: string | null;
-  style: {
-    cssText: string;
-  };
-  remove(): void;
-}
-
-### build/index.d.ts#DisplayParent
-interface DisplayParent<E extends DisplayElement = DisplayElement> {
-  append(element: E): void;
-}
-
-### build/index.d.ts#LagHudDisplay
-interface LagHudDisplay<E extends DisplayElement = DisplayElement> {
-  readonly element: E;
-  stop(): void;
-}
-
-### build/index.d.ts#LagHudDisplayOptions
-interface LagHudDisplayOptions<E extends DisplayElement = DefaultDisplayElement> {
-  document?: DisplayDocument<E>;
-  parent?: DisplayParent<NoInfer<E>>;
-  title?: string;
-  corner?: "top-left" | "top-right" | "bottom-left" | "bottom-right";
-}
-
-### build/index.d.ts#lagHudText
-export declare function lagHudText(hud: Pick<HudMeter, "snapshot">, title?: string): string;
-
-### build/index.d.ts#mountLagHud
-export declare function mountLagHud<E extends DisplayElement = DefaultDisplayElement>(hud: HudMeter, options?: LagHudDisplayOptions<E>): LagHudDisplay<E>;
-
-### build/meter.chunk.d.ts#HudMeter
-export interface HudMeter {
-  meter: Meter$1;
-  snapshot(): LagStat[];
-  version(): number;
-  onChange(listener: () => void): () => void;
-}
-
-### build/meter.chunk.d.ts#HudMeterOptions
-export interface HudMeterOptions {
-  windowSize?: number;
-  tickMs?: number;
-  setTimer?: (fn: () => void, ms: number) => unknown;
-}
-
-### build/meter.chunk.d.ts#LagStat
-export interface LagStat {
-  name: string;
-  unit: string;
-  kind: "histogram" | "counter";
-  count: number;
-  last: number;
-  p50: number;
-  p95: number;
-  max: number;
-  sum: number;
-}
-
-### build/meter.chunk.d.ts#createHudMeter
-export declare function createHudMeter(options?: HudMeterOptions): HudMeter;
-
-### build/meter.chunk.d.ts#formatLagStat
-export declare function formatLagStat(s: LagStat): string;
