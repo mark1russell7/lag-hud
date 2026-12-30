@@ -198,8 +198,8 @@ importers:
         specifier: ^0.70.0
         version: 0.70.1
       '@mark1russell7/cue':
-        specifier: ^8.0.0
-        version: 8.0.0
+        specifier: ^9.0.0
+        version: 9.0.0
       '@mark1russell7/ste-lint':
         specifier: ^0.12.0
         version: 0.12.5
@@ -226,14 +226,14 @@ importers:
         version: 0.5.4(@opentelemetry/api@1.10.0)
       '@mark1russell7/optional':
         specifier: ^1.8.0
-        version: 1.11.0
+        version: 1.12.0
       '@mark1russell7/rigor-statistics':
         specifier: ^0.2.1
         version: 0.2.51
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^8.0.0
-        version: 8.0.0
+        specifier: ^9.0.0
+        version: 9.0.0
       '@mark1russell7/splay':
         specifier: ^0.2.9
         version: 0.2.22
@@ -263,8 +263,8 @@ importers:
         version: link:../hud
     devDependencies:
       '@mark1russell7/cue':
-        specifier: ^8.0.0
-        version: 8.0.0
+        specifier: ^9.0.0
+        version: 9.0.0
       '@mark1russell7/site-pages':
         specifier: ^0.9.2
         version: 0.9.9
@@ -614,8 +614,8 @@ packages:
       zod:
         optional: true
 
-  '@mark1russell7/cue@8.0.0':
-    resolution: {integrity: sha512-v4bjYlm+zpIL2qCMlvGEwSfW0bMT4hq7xBTXZxeVLpBaXe7WIxb4jXtjMROZbhqyru1/UTu474uio6XzP99mhQ==}
+  '@mark1russell7/cue@9.0.0':
+    resolution: {integrity: sha512-9Bqys10J2t6fTEfjmcry8jdlQXQJfDTjLA1MqferLTo/4m7gb/od9GV05cIezusZ8jNBapo7BE3eEVZx0Mp/iA==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -638,8 +638,8 @@ packages:
       async-browser-context:
         optional: true
 
-  '@mark1russell7/optional@1.11.0':
-    resolution: {integrity: sha512-DS93Yblygp5HvsrKDZ/UACAidZMf0UfAqw74Xb8nlB/wC/6TyLqPIuhm4XX8O2uPIAYQr7XMeZxQG9QX95lQsQ==}
+  '@mark1russell7/optional@1.12.0':
+    resolution: {integrity: sha512-YbmkL+FKFcujqrhm7UDFrLJXcc5SWp9vXVLFM25XNzxjR1CalMb+HD93wvNmMoPOJtNhwayHP++J0IbZSb1wwA==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/otel-ts@0.16.9':
@@ -778,8 +778,8 @@ packages:
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.52':
-    resolution: {integrity: sha512-TvXGFPn/uNdv7NF0IiXzcqfeQCLy53S/2cjgiswPxEeYduoxtuWpa2mhTYnoYeHrk7DLd05HJutKmBEGsKqOUA==}
+  '@mark1russell7/text@0.2.0':
+    resolution: {integrity: sha512-RwATyhH9VchY4BdPh46isz+Zi7ebZwF89JcvKnZ+Cr4ie/FAPZSpfZu50ziHxtnLCzAxgNddit0CuYDPZs5TEQ==}
     engines: {node: '>=22.12'}
 
   '@opentelemetry/api@1.10.0':
@@ -2052,7 +2052,7 @@ snapshots:
   '@mark1russell7/collections@0.12.8(@mark1russell7/lag@0.5.4(@opentelemetry/api@1.10.0))(page-lifecycle-tracker@0.1.5)':
     dependencies:
       '@mark1russell7/algebra': 0.9.24
-      '@mark1russell7/optional': 1.11.0
+      '@mark1russell7/optional': 1.12.0
       '@mark1russell7/otel-ts': 0.16.9(@mark1russell7/lag@0.5.4(@opentelemetry/api@1.10.0))(page-lifecycle-tracker@0.1.5)
       '@mark1russell7/rigor-statistics': 0.2.51
     transitivePeerDependencies:
@@ -2093,7 +2093,7 @@ snapshots:
       '@mark1russell7/code-shape': 0.0.4
       '@mark1russell7/collections': 0.12.8(@mark1russell7/lag@0.5.4(@opentelemetry/api@1.10.0))(page-lifecycle-tracker@0.1.5)
       '@mark1russell7/files': 0.0.13
-      '@mark1russell7/optional': 1.11.0
+      '@mark1russell7/optional': 1.12.0
       '@mark1russell7/rigor-generators': 0.2.13
       '@mark1russell7/text': 0.0.40
       acorn: 8.19.2
@@ -2124,9 +2124,9 @@ snapshots:
       - async-browser-context
       - page-lifecycle-tracker
 
-  '@mark1russell7/cue@8.0.0':
+  '@mark1russell7/cue@9.0.0':
     dependencies:
-      '@mark1russell7/text': 0.0.52
+      '@mark1russell7/text': 0.2.0
 
   '@mark1russell7/files@0.0.13': {}
 
@@ -2138,7 +2138,7 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@mark1russell7/optional@1.11.0': {}
+  '@mark1russell7/optional@1.12.0': {}
 
   '@mark1russell7/otel-ts@0.16.9(@mark1russell7/lag@0.5.4(@opentelemetry/api@1.10.0))(page-lifecycle-tracker@0.1.5)':
     dependencies:
@@ -2160,19 +2160,19 @@ snapshots:
 
   '@mark1russell7/rigor-statistics@0.2.51':
     dependencies:
-      '@mark1russell7/optional': 1.11.0
+      '@mark1russell7/optional': 1.12.0
       '@mark1russell7/rigor-generators': 0.2.13
 
   '@mark1russell7/site-pages@0.9.9':
     dependencies:
       '@mark1russell7/files': 0.0.13
-      '@mark1russell7/optional': 1.11.0
+      '@mark1russell7/optional': 1.12.0
       '@mark1russell7/rigor-statistics': 0.2.51
       '@mark1russell7/text': 0.0.40
 
   '@mark1russell7/splay@0.2.22':
     dependencies:
-      '@mark1russell7/optional': 1.11.0
+      '@mark1russell7/optional': 1.12.0
 
   '@mark1russell7/ste-lint@0.12.5':
     dependencies:
@@ -2188,7 +2188,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.40': {}
 
-  '@mark1russell7/text@0.0.52': {}
+  '@mark1russell7/text@0.2.0': {}
 
   '@opentelemetry/api@1.10.0': {}
 
